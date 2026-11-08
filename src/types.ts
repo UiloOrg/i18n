@@ -8,14 +8,14 @@ export interface MessageTree {
 
 export type MessageParams = Record<string, string | number | boolean | Date | undefined>;
 
-export interface I18nOptions<M extends MessageTree = MessageTree> {
+export interface I18nOptions<M extends object = Record<string, unknown>> {
   messages: Record<Locale, MessageTree>;
   locale: Locale;
   fallbackLocale?: Locale;
   loader?: (locale: Locale) => Promise<M>;
 }
 
-export interface I18nCore<M extends MessageTree> {
+export interface I18nCore<M extends object> {
   readonly locale: Locale;
   setLocale(locale: Locale): void;
   format(key: string, params?: MessageParams): string;
