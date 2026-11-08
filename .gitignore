@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+release/
+.turbo/
+coverage/
+*.log
+.DS_Store
+*.tsbuildinfo
+.vite/
+tests/artifacts/

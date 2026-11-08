@@ -1,0 +1,85 @@
+{
+  "name": "@uilo/i18n",
+  "version": "0.1.0",
+  "description": "Uilo 运行时多语言：对象访问、ICU 格式化、类型生成与服务端支持",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "bin": {
+    "uilo-i18n": "./src/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "src/cli.mjs"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/vue.ts src/server.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
+    "prepare": "simple-git-hooks",
+    "ci": "uilo-ci",
+    "test:rules": "uilo-rules check"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "^2.11.0",
+    "intl-messageformat": "^10.7.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@uilo/cli-config": "^0.1.0",
+    "@uilo/cli-rules": "^0.1.0",
+    "@uilo/lint-config": "^0.1.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "jsdom": "^25.0.1",
+    "lint-staged": "^15.2.11",
+    "prettier": "^3.4.2",
+    "simple-git-hooks": "^2.11.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "prettier": "@uilo/lint-config/prettier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UiloOrg/i18n.git"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873",
+    "access": "restricted"
+  }
+}
