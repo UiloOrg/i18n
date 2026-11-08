@@ -43,15 +43,17 @@ const signature = (template) => {
   return `(params: { ${fields} }) => string`;
 };
 
+const renderKey = (key) => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key));
+
 const renderType = (tree, indent = '  ') => {
   const lines = [];
   for (const [key, value] of Object.entries(tree ?? {})) {
     if (value !== null && typeof value === 'object') {
-      lines.push(`${indent}${key}: {`, renderType(value, `${indent}  `), `${indent}};`);
+      lines.push(`${indent}${renderKey(key)}: {`, renderType(value, `${indent}  `), `${indent}};`);
       continue;
     }
     const text = String(value ?? '');
-    lines.push(`${indent}/** ${text.replaceAll('*/', '*\\/')} */`, `${indent}${key}: ${signature(text)};`);
+    lines.push(`${indent}/** ${text.replaceAll('*/', '*\\/')} */`, `${indent}${renderKey(key)}: ${signature(text)};`);
   }
   return lines.join('\n');
 };
