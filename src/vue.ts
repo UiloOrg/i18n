@@ -27,7 +27,9 @@ const createProxy = (
     },
   );
 
-export const createVueI18n = <M extends object = Record<string, unknown>>(options: I18nOptions<M>) => {
+export const createVueI18n = <M extends object = Record<string, unknown>>(
+  options: I18nOptions<M>,
+) => {
   const fallbackLocale = options.fallbackLocale ?? options.locale;
   const messages = reactive({ ...options.messages }) as Record<string, MessageTree>;
   const locale = ref(options.locale);

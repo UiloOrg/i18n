@@ -24,13 +24,21 @@ const messages = {
 
 describe('createVueI18n', () => {
   it('对象访问与函数叶子', () => {
-    const { i18n } = createVueI18n<Messages>({ messages, locale: 'zh-CN', fallbackLocale: 'zh-CN' });
+    const { i18n } = createVueI18n<Messages>({
+      messages,
+      locale: 'zh-CN',
+      fallbackLocale: 'zh-CN',
+    });
     expect(i18n.launcher.title).toBe('应用中心');
     expect(i18n.launcher.installed({ version: '1.0.0' })).toBe('已安装 1.0.0');
   });
 
   it('切换语言后响应式更新', () => {
-    const { i18n, setLocale } = createVueI18n<Messages>({ messages, locale: 'zh-CN', fallbackLocale: 'zh-CN' });
+    const { i18n, setLocale } = createVueI18n<Messages>({
+      messages,
+      locale: 'zh-CN',
+      fallbackLocale: 'zh-CN',
+    });
     let value = '';
     const stop = effect(() => {
       value = String(i18n.launcher.title);

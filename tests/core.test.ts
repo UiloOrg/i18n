@@ -20,7 +20,9 @@ const messages = {
 describe('formatTemplate', () => {
   it('格式化插值与复数', () => {
     expect(formatTemplate('已安装 {version}', { version: '1.0.0' }, 'zh-CN')).toBe('已安装 1.0.0');
-    expect(formatTemplate('{count, plural, one {# 个应用} other {# 个应用}}', { count: 2 }, 'zh-CN')).toBe('2 个应用');
+    expect(
+      formatTemplate('{count, plural, one {# 个应用} other {# 个应用}}', { count: 2 }, 'zh-CN'),
+    ).toBe('2 个应用');
   });
 });
 

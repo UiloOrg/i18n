@@ -1,8 +1,10 @@
 import { createI18nCore, formatTemplate } from './core';
 
-import type { I18nOptions, MessageParams, MessageTree } from './types';
+import type { I18nOptions, MessageParams } from './types';
 
-export const createServerI18n = <M extends object = Record<string, unknown>>(options: I18nOptions<M>) => {
+export const createServerI18n = <M extends object = Record<string, unknown>>(
+  options: I18nOptions<M>,
+) => {
   const core = createI18nCore(options);
   return {
     format: (key: string, params?: MessageParams): string => core.format(key, params),

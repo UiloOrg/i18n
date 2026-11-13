@@ -53,7 +53,10 @@ const renderType = (tree, indent = '  ') => {
       continue;
     }
     const text = String(value ?? '');
-    lines.push(`${indent}/** ${text.replaceAll('*/', '*\\/')} */`, `${indent}${renderKey(key)}: ${signature(text)};`);
+    lines.push(
+      `${indent}/** ${text.replaceAll('*/', '*\\/')} */`,
+      `${indent}${renderKey(key)}: ${signature(text)};`,
+    );
   }
   return lines.join('\n');
 };

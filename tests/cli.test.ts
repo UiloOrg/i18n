@@ -48,14 +48,17 @@ describe('uilo-i18n cli', () => {
     ]);
     const content = await readFile(out, 'utf8');
     expect(content).toContain('应用中心');
-    expect(content).toContain("installed: (params: { version: string }) => string");
+    expect(content).toContain('installed: (params: { version: string }) => string');
     await rm(root, { recursive: true, force: true });
     await rm(fixtureRoot, { recursive: true, force: true });
   });
 
   it('缺 key 时 check 失败', async () => {
     const fixture = await setup();
-    await writeFile(join(fixture.root, 'en-US.json'), JSON.stringify({ launcher: { title: 'App Center' } }));
+    await writeFile(
+      join(fixture.root, 'en-US.json'),
+      JSON.stringify({ launcher: { title: 'App Center' } }),
+    );
     expect(() =>
       execFileSync(process.execPath, [
         cli,

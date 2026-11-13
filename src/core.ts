@@ -30,12 +30,15 @@ export const formatTemplate = (
   locale = 'zh-CN',
 ): string => formatterFor(template, locale).format(params) as string;
 
-export const createI18nCore = <M extends object = Record<string, unknown>>(options: I18nOptions<M>): I18nCore<M> => {
+export const createI18nCore = <M extends object = Record<string, unknown>>(
+  options: I18nOptions<M>,
+): I18nCore<M> => {
   const messages = { ...options.messages };
   const fallbackLocale = options.fallbackLocale ?? options.locale;
   let current = options.locale;
 
-  const resolve = (locale: string): MessageTree | undefined => messages[locale] ?? messages[fallbackLocale];
+  const resolve = (locale: string): MessageTree | undefined =>
+    messages[locale] ?? messages[fallbackLocale];
 
   return {
     get locale() {
@@ -51,7 +54,9 @@ export const createI18nCore = <M extends object = Record<string, unknown>>(optio
       return formatTemplate(template, params, locale);
     },
     format(key, params) {
-      const template = getByPath(resolve(current), key.split('.')) ?? getByPath(resolve(fallbackLocale), key.split('.'));
+      const template =
+        getByPath(resolve(current), key.split('.')) ??
+        getByPath(resolve(fallbackLocale), key.split('.'));
       return typeof template === 'string' ? formatTemplate(template, params, current) : key;
     },
     async loadLocale(locale) {
