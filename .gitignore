@@ -9,3 +9,6 @@ coverage/
 *.tsbuildinfo
 .vite/
 tests/artifacts/
+
+# 本地 npm 配置只放用户级 ~/.npmrc
+.npmrc
