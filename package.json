@@ -33,7 +33,8 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "prepare": "simple-git-hooks",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules index --write && uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check"
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
+    "postinstall": "uilo-rules index --write"
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^2.11.0",
