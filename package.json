@@ -34,7 +34,8 @@
     "prepare": "simple-git-hooks",
     "ci": "uilo-ci",
     "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
-    "postinstall": "uilo-rules index --write"
+    "postinstall": "uilo-rules index --write",
+    "release": "uilo-release"
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^2.11.0",
@@ -51,7 +52,8 @@
     "simple-git-hooks": "^2.11.1",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "@uilo/cli-publish": "^0.1.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
