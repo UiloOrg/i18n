@@ -1,1 +1,1 @@
-export { default } from '@uilo/lint-config/eslint';
+export { default } from '@uilo/config/lint/eslint';
