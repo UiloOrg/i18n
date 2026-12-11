@@ -1,6 +1,6 @@
 {
   "name": "@uilo/i18n",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Uilo 服务端多语言：格式化、语言包校验与 uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
@@ -49,7 +49,7 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8",
-    "@uilo/cli-publish": "^0.1.1",
+    "@uilo/cli-publish": "^0.1.2",
     "@uilo/config": "^0.2.0"
   },
   "simple-git-hooks": {
