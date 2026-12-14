@@ -1,0 +1,153 @@
+# @uilo/i18n
+
+[English](https://github.com/UiloOrg/i18n/blob/main/README.md) | 简体中文
+
+> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
+
+服务端多语言：语言包格式化、`uilo-i18n` 生成与校验。前端运行时使用 `@uilo/kit-i18n`。
+
+- 分类：平台能力
+- 起始版本：0.1.4
+- 仓库：[UiloOrg/i18n](https://github.com/UiloOrg/i18n)
+- 文档：[uiloorg.github.io/platform/zh-CN/packages/i18n](https://uiloorg.github.io/platform/zh-CN/packages/i18n)
+
+## 安装
+
+```bash
+pnpm add @uilo/i18n
+```
+
+## 服务端使用
+
+```ts
+import { createServerI18n } from '@uilo/i18n/server';
+
+const i18n = createServerI18n({ messages, locale: 'zh-CN', fallbackLocale: 'zh-CN' });
+i18n.format('errors.auth.invalidCredentials');
+```
+
+## 语言包与类型
+
+```bash
+uilo-i18n generate --source locales/zh-CN.json --locales locales --out src/generated/messages.d.ts
+uilo-i18n check --source locales/zh-CN.json --locales locales
+```
+
+- `zh-CN.json` 是唯一源；其他语言按同一套 key 映射。
+- `check` 校验缺 key、多余 key、参数名与类型，CI 失败阻断。
+- 前端应用改用 `@uilo/kit-i18n`，不要引入本包。
+
+## API
+
+### 函数
+
+#### `hasIcuParams`
+
+```ts
+hasIcuParams(template: string): boolean
+```
+
+| 参数       | 类型     | 默认值 | 说明 |
+| ---------- | -------- | ------ | ---- |
+| `template` | `string` | —      | —    |
+
+**返回值**：`boolean`
+
+#### `getByPath`
+
+```ts
+getByPath(tree: MessageTree | undefined, path: readonly string[]): unknown
+```
+
+| 参数   | 类型                       | 默认值 | 说明 |
+| ------ | -------------------------- | ------ | ---- |
+| `tree` | `MessageTree \| undefined` | —      | —    |
+| `path` | `readonly string[]`        | —      | —    |
+
+**返回值**：`unknown`
+
+#### `formatTemplate`
+
+```ts
+formatTemplate(template: string, params?: MessageParams, locale?: string): string
+```
+
+| 参数       | 类型            | 默认值    | 说明 |
+| ---------- | --------------- | --------- | ---- |
+| `template` | `string`        | —         | —    |
+| `params?`  | `MessageParams` | `{}`      | —    |
+| `locale?`  | `string`        | `'zh-CN'` | —    |
+
+**返回值**：`string`
+
+#### `createI18nCore`
+
+```ts
+createI18nCore<M extends object = Record<string, unknown>>(options: I18nOptions<M>): I18nCore<M>
+```
+
+| 参数      | 类型             | 默认值 | 说明 |
+| --------- | ---------------- | ------ | ---- |
+| `options` | `I18nOptions<M>` | —      | —    |
+
+**返回值**：`I18nCore<M>`
+
+#### `createServerI18n`
+
+```ts
+createServerI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M>)
+```
+
+| 参数      | 类型             | 默认值 | 说明 |
+| --------- | ---------------- | ------ | ---- |
+| `options` | `I18nOptions<M>` | —      | —    |
+
+**返回值**：`void`
+
+### 类型定义
+
+#### `Locale`
+
+```ts
+string;
+```
+
+#### `MessageValue`
+
+```ts
+string;
+```
+
+#### `MessageTree`
+
+#### `MessageParams`
+
+```ts
+Record<string, string | number | boolean | Date | undefined>;
+```
+
+#### `I18nOptions`
+
+| 字段              | 类型                             | 默认值 | 说明 |
+| ----------------- | -------------------------------- | ------ | ---- |
+| `messages`        | `Record<Locale, MessageTree>`    | `—`    | —    |
+| `locale`          | `Locale`                         | `—`    | —    |
+| `fallbackLocale?` | `Locale`                         | `—`    | —    |
+| `loader?`         | `(locale: Locale) => Promise<M>` | `—`    | —    |
+
+#### `I18nCore`
+
+| 字段             | 类型            | 默认值 | 说明 |
+| ---------------- | --------------- | ------ | ---- |
+| `locale`         | `Locale`        | `—`    | —    |
+| `setLocale`      | `void`          | `—`    | —    |
+| `format`         | `string`        | `—`    | —    |
+| `formatTemplate` | `string`        | `—`    | —    |
+| `loadLocale`     | `Promise<void>` | `—`    | —    |
+| `getMessages`    | `M`             | `—`    | —    |
+
+#### `ClientType`
+
+```ts
+'launcher' | 'app' | 'web' | 'cli' | 'server';
+```

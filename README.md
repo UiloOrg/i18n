@@ -1,14 +1,23 @@
 # @uilo/i18n
 
-服务端多语言：语言包格式化、`uilo-i18n` 生成与校验。**前端运行时使用 `@uilo/kit-i18n`。**
+English | [简体中文](https://github.com/UiloOrg/i18n/blob/main/README.zh-CN.md)
 
-## 安装
+> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
+
+Server-side i18n: message formatting, `uilo-i18n` generation and validation. Frontend runtimes use `@uilo/kit-i18n` instead.
+
+- Category: Platform
+- Since: 0.1.4
+- Repository: [UiloOrg/i18n](https://github.com/UiloOrg/i18n)
+- Documentation: [uiloorg.github.io/platform/packages/i18n](https://uiloorg.github.io/platform/packages/i18n)
+
+## Install
 
 ```bash
 pnpm add @uilo/i18n
 ```
 
-## 服务端使用
+## Server usage
 
 ```ts
 import { createServerI18n } from '@uilo/i18n/server';
@@ -17,14 +26,128 @@ const i18n = createServerI18n({ messages, locale: 'zh-CN', fallbackLocale: 'zh-C
 i18n.format('errors.auth.invalidCredentials');
 ```
 
-## 语言包与类型
+## Locales and types
 
 ```bash
 uilo-i18n generate --source locales/zh-CN.json --locales locales --out src/generated/messages.d.ts
 uilo-i18n check --source locales/zh-CN.json --locales locales
 ```
 
-- `zh-CN.json` 是唯一源；其他语言按同一套英文 key 映射。
-- 生成 `messages.d.ts`，带中文 JSDoc；含 ICU 参数的叶子生成函数类型。
-- `check` 校验缺 key、多余 key、参数名与类型；CI 失败阻断。
-- 前端应用（Launcher、Admin、子应用）改用 `@uilo/kit-i18n`，不要引入本包。
+- `zh-CN.json` is the single source; other locales map the same keys.
+- `check` fails CI on missing or extra keys and parameter/type mismatches.
+- Frontend apps use `@uilo/kit-i18n` and must not import this package.
+
+## API
+
+### Functions
+
+#### `hasIcuParams`
+
+```ts
+hasIcuParams(template: string): boolean
+```
+
+| Parameter  | Type     | Default | Description |
+| ---------- | -------- | ------- | ----------- |
+| `template` | `string` | —       | —           |
+
+**Returns**：`boolean`
+
+#### `getByPath`
+
+```ts
+getByPath(tree: MessageTree | undefined, path: readonly string[]): unknown
+```
+
+| Parameter | Type                       | Default | Description |
+| --------- | -------------------------- | ------- | ----------- |
+| `tree`    | `MessageTree \| undefined` | —       | —           |
+| `path`    | `readonly string[]`        | —       | —           |
+
+**Returns**：`unknown`
+
+#### `formatTemplate`
+
+```ts
+formatTemplate(template: string, params?: MessageParams, locale?: string): string
+```
+
+| Parameter  | Type            | Default   | Description |
+| ---------- | --------------- | --------- | ----------- |
+| `template` | `string`        | —         | —           |
+| `params?`  | `MessageParams` | `{}`      | —           |
+| `locale?`  | `string`        | `'zh-CN'` | —           |
+
+**Returns**：`string`
+
+#### `createI18nCore`
+
+```ts
+createI18nCore<M extends object = Record<string, unknown>>(options: I18nOptions<M>): I18nCore<M>
+```
+
+| Parameter | Type             | Default | Description |
+| --------- | ---------------- | ------- | ----------- |
+| `options` | `I18nOptions<M>` | —       | —           |
+
+**Returns**：`I18nCore<M>`
+
+#### `createServerI18n`
+
+```ts
+createServerI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M>)
+```
+
+| Parameter | Type             | Default | Description |
+| --------- | ---------------- | ------- | ----------- |
+| `options` | `I18nOptions<M>` | —       | —           |
+
+**Returns**：`void`
+
+### Type definitions
+
+#### `Locale`
+
+```ts
+string;
+```
+
+#### `MessageValue`
+
+```ts
+string;
+```
+
+#### `MessageTree`
+
+#### `MessageParams`
+
+```ts
+Record<string, string | number | boolean | Date | undefined>;
+```
+
+#### `I18nOptions`
+
+| Field             | Type                             | Default | Description |
+| ----------------- | -------------------------------- | ------- | ----------- |
+| `messages`        | `Record<Locale, MessageTree>`    | `—`     | —           |
+| `locale`          | `Locale`                         | `—`     | —           |
+| `fallbackLocale?` | `Locale`                         | `—`     | —           |
+| `loader?`         | `(locale: Locale) => Promise<M>` | `—`     | —           |
+
+#### `I18nCore`
+
+| Field            | Type            | Default | Description |
+| ---------------- | --------------- | ------- | ----------- |
+| `locale`         | `Locale`        | `—`     | —           |
+| `setLocale`      | `void`          | `—`     | —           |
+| `format`         | `string`        | `—`     | —           |
+| `formatTemplate` | `string`        | `—`     | —           |
+| `loadLocale`     | `Promise<void>` | `—`     | —           |
+| `getMessages`    | `M`             | `—`     | —           |
+
+#### `ClientType`
+
+```ts
+'launcher' | 'app' | 'web' | 'cli' | 'server';
+```
