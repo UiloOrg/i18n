@@ -7,7 +7,7 @@
 服务端多语言：语言包格式化、`uilo-i18n` 生成与校验。前端运行时使用 `@uilo/kit-i18n`。
 
 - 分类：平台能力
-- 起始版本：0.1.4
+- 起始版本：0.1.5
 - 仓库：[UiloOrg/i18n](https://github.com/UiloOrg/i18n)
 - 文档：[uiloorg.github.io/platform/zh-CN/packages/i18n](https://uiloorg.github.io/platform/zh-CN/packages/i18n)
 
@@ -16,6 +16,37 @@
 ```bash
 pnpm add @uilo/i18n
 ```
+
+## 命令
+
+### `uilo-i18n`
+
+Uilo 语言包文案生成与校验
+
+**用法**：`uilo-i18n [options]`
+
+| 选项            | 类型   | 默认值 | 说明                     |
+| --------------- | ------ | ------ | ------------------------ |
+| `-s, --source`  | string | —      | 源语言文件（zh-CN.json） |
+| `-d, --locales` | string | —      | 语言包目录               |
+| `-o, --out`     | string | —      | 输出的 TypeScript 文件   |
+| `-l, --lang`    | string | —      | 输出语言                 |
+
+### `generate`
+
+生成 TypeScript 文案类型
+
+**用法**：`uilo-i18n generate`
+
+**简称**：`g`
+
+### `check`
+
+校验语言包缺失 key 与参数不一致
+
+**用法**：`uilo-i18n check`
+
+**简称**：`c`
 
 ## 服务端使用
 

@@ -3,6 +3,66 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 
 import { parse, TYPE } from '@formatjs/icu-messageformat-parser';
+import { Command } from 'commander';
+
+const MESSAGES = {
+  'en-US': {
+    description: 'Uilo locale message generator and checker',
+    generateDesc: 'Generate TypeScript message types',
+    checkDesc: 'Check locale files for missing keys and parameter mismatches',
+    source: 'Source locale file (zh-CN.json)',
+    locales: 'Directory containing locale files',
+    out: 'Output TypeScript file',
+    lang: 'Output language',
+    generated: 'Generated {path}',
+    checkPassed: 'Locale check passed',
+    checkFailed: 'Locale check failed: {count} issues',
+    usage:
+      'Usage: uilo-i18n <generate|check> --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--lang <locale>]',
+  },
+  'zh-CN': {
+    description: 'Uilo 语言包文案生成与校验',
+    generateDesc: '生成 TypeScript 文案类型',
+    checkDesc: '校验语言包缺失 key 与参数不一致',
+    source: '源语言文件（zh-CN.json）',
+    locales: '语言包目录',
+    out: '输出的 TypeScript 文件',
+    lang: '输出语言',
+    generated: '生成 {path}',
+    checkPassed: '语言包校验：通过',
+    checkFailed: '语言包校验失败：{count} 项',
+    usage:
+      '用法：uilo-i18n <generate|check> --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--lang <locale>]',
+  },
+};
+
+const AVAILABLE = ['en-US', 'zh-CN'];
+
+const normalizeLocale = (raw = '') =>
+  raw.trim().split('.')[0]?.split('@')[0]?.replace('_', '-') ?? '';
+
+const resolveLocale = (explicit, env) => {
+  if (explicit) {
+    const locale = normalizeLocale(explicit);
+    if (!AVAILABLE.includes(locale)) {
+      throw new Error(`Unsupported locale: ${explicit}. Available: ${AVAILABLE.join(', ')}`);
+    }
+    return locale;
+  }
+  for (const candidate of [env.UILO_LANG, env.LC_ALL, env.LANG]) {
+    const locale = normalizeLocale(candidate);
+    if (locale && AVAILABLE.includes(locale)) return locale;
+  }
+  return 'en-US';
+};
+
+const formatText = (template, params = {}) =>
+  template.replace(/\{(\w+)\}/g, (match, key) =>
+    params[key] === undefined ? match : String(params[key]),
+  );
+
+const translator = (locale) => (key, params) =>
+  formatText(MESSAGES[locale]?.[key] ?? MESSAGES['en-US'][key] ?? key, params);
 
 const leafPaths = (tree, prefix = []) => {
   const leaves = [];
@@ -61,17 +121,6 @@ const renderType = (tree, indent = '  ') => {
   return lines.join('\n');
 };
 
-const parseArgs = (argv) => {
-  const args = { command: argv[0], locales: undefined, source: undefined, out: undefined };
-  for (let index = 1; index < argv.length; index += 1) {
-    const flag = argv[index];
-    if (flag === '--source') args.source = argv[index + 1];
-    if (flag === '--out') args.out = argv[index + 1];
-    if (flag === '--locales') args.locales = argv[index + 1];
-  }
-  return args;
-};
-
 const compareLeaves = (locale, sourceLeaves, tree, report) => {
   const leaves = new Map(leafPaths(tree).map((leaf) => [leaf.path, leaf.value]));
   const sourcePaths = new Set(sourceLeaves.map((leaf) => leaf.path));
@@ -101,44 +150,81 @@ const checkLocales = async (args, sourceLeaves) => {
   return report;
 };
 
-const writeTypes = async (out, source) => {
+const writeTypes = async (out, source, t) => {
   const content = `// 由 uilo-i18n generate 生成，禁止手改。\nexport interface Messages {\n${renderType(source)}\n}\n`;
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, content);
-  console.info(`生成 ${out}`);
+  console.info(t('generated', { path: out }));
 };
 
-const usage = () => {
-  console.error(
-    '用法：uilo-i18n <generate|check> --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>]',
-  );
-  process.exit(1);
-};
-
-const failIfProblems = (report) => {
+const failIfProblems = (report, t) => {
   const problems = report.missing.length + report.extra.length + report.params.length;
   if (!problems) {
-    console.info('语言包校验：通过');
+    console.info(t('checkPassed'));
     return;
   }
   console.error(JSON.stringify(report, null, 2));
-  console.error(`语言包校验失败：${problems} 项`);
+  console.error(t('checkFailed', { count: problems }));
   process.exit(1);
 };
 
-const run = async () => {
-  const args = parseArgs(process.argv.slice(2));
-  if (!args.source || !['generate', 'check'].includes(args.command)) usage();
-  const source = JSON.parse(await readFile(args.source, 'utf8'));
-  const sourceLeaves = leafPaths(source);
-  const report = args.locales
-    ? await checkLocales(args, sourceLeaves)
-    : { missing: [], extra: [], params: [] };
-  if (args.command === 'generate' && args.out) await writeTypes(args.out, source);
-  failIfProblems(report);
+const readLang = (argv) => {
+  const index = argv.indexOf('--lang');
+  if (index >= 0) return argv[index + 1] ?? '';
+  const inline = argv.find((item) => item.startsWith('--lang='));
+  return inline ? inline.slice('--lang='.length) : '';
 };
 
-run().catch((error) => {
-  console.error(error);
+const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+const argv = process.argv.slice(2);
+const locale = resolveLocale(readLang(argv), process.env);
+const t = translator(locale);
+const program = new Command();
+
+program
+  .name('uilo-i18n')
+  .description(t('description'))
+  .version(pkg.version)
+  .option('-s, --source <file>', t('source'))
+  .option('-d, --locales <dir>', t('locales'))
+  .option('-o, --out <file>', t('out'))
+  .option('-l, --lang <locale>', t('lang'));
+
+const withGlobals = (options) => ({ ...program.opts(), ...options });
+
+const runCommand = async (command, options) => {
+  if (!options.source) {
+    console.error(t('usage'));
+    process.exit(1);
+  }
+  const source = JSON.parse(await readFile(options.source, 'utf8'));
+  const sourceLeaves = leafPaths(source);
+  const report = options.locales
+    ? await checkLocales(options, sourceLeaves)
+    : { missing: [], extra: [], params: [] };
+  if (command === 'generate' && options.out) await writeTypes(options.out, source, t);
+  failIfProblems(report, t);
+};
+
+program
+  .command('generate')
+  .alias('g')
+  .description(t('generateDesc'))
+  .action(async (options) => {
+    await runCommand('generate', withGlobals(options));
+  });
+
+program
+  .command('check')
+  .alias('c')
+  .description(t('checkDesc'))
+  .action(async (options) => {
+    await runCommand('check', withGlobals(options));
+  });
+
+program.action(() => {
+  console.error(t('usage'));
   process.exit(1);
 });
+
+await program.parseAsync();

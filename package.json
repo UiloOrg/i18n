@@ -1,6 +1,6 @@
 {
   "name": "@uilo/i18n",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Uilo 服务端多语言：格式化、语言包校验与 uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
@@ -38,7 +38,8 @@
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^2.11.0",
-    "intl-messageformat": "^10.7.0"
+    "intl-messageformat": "^10.7.0",
+    "commander": "^12.1.0"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.8",
@@ -50,8 +51,9 @@
     "typescript": "^5.7.2",
     "vitest": "^2.1.8",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.0",
-    "@uilo/cli-rules": "^0.2.0"
+    "@uilo/config": "^0.2.12",
+    "@uilo/cli-rules": "^0.2.0",
+    "@uilo/cli-ci": "^0.1.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"

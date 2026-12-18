@@ -7,7 +7,7 @@ English | [简体中文](https://github.com/UiloOrg/i18n/blob/main/README.zh-CN.
 Server-side i18n: message formatting, `uilo-i18n` generation and validation. Frontend runtimes use `@uilo/kit-i18n` instead.
 
 - Category: Platform
-- Since: 0.1.4
+- Since: 0.1.5
 - Repository: [UiloOrg/i18n](https://github.com/UiloOrg/i18n)
 - Documentation: [uiloorg.github.io/platform/packages/i18n](https://uiloorg.github.io/platform/packages/i18n)
 
@@ -16,6 +16,37 @@ Server-side i18n: message formatting, `uilo-i18n` generation and validation. Fro
 ```bash
 pnpm add @uilo/i18n
 ```
+
+## Commands
+
+### `uilo-i18n`
+
+Uilo locale message generator and checker
+
+**Usage**：`uilo-i18n [options]`
+
+| Options         | Type   | Default | Description                       |
+| --------------- | ------ | ------- | --------------------------------- |
+| `-s, --source`  | string | —       | Source locale file (zh-CN.json)   |
+| `-d, --locales` | string | —       | Directory containing locale files |
+| `-o, --out`     | string | —       | Output TypeScript file            |
+| `-l, --lang`    | string | —       | Output language                   |
+
+### `generate`
+
+Generate TypeScript message types
+
+**Usage**：`uilo-i18n generate`
+
+**Aliases**：`g`
+
+### `check`
+
+Check locale files for missing keys and parameter mismatches
+
+**Usage**：`uilo-i18n check`
+
+**Aliases**：`c`
 
 ## Server usage
 
