@@ -1,6 +1,8 @@
 import { defineUiloConfig } from '@uilo/config/docs';
+import { platform } from '@uilo/config/rules';
 
 export default defineUiloConfig({
+  rules: platform,
   docs: {
     package: {
       kind: 'library',
