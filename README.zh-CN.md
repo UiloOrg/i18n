@@ -2,8 +2,6 @@
 
 [English](https://github.com/UiloOrg/i18n/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
-
 服务端多语言：语言包格式化、`uilo-i18n` 生成与校验。前端运行时使用 `@uilo/kit-i18n`。
 
 - 分类：平台能力
