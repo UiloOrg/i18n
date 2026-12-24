@@ -5,7 +5,6 @@ English | [简体中文](https://github.com/UiloOrg/i18n/blob/main/README.zh-CN.
 Server-side i18n: message formatting, `uilo-i18n` generation and validation. Frontend runtimes use `@uilo/kit-i18n` instead.
 
 - Category: Platform
-- Since: 0.1.5
 - Repository: [UiloOrg/i18n](https://github.com/UiloOrg/i18n)
 - Documentation: [uiloorg.github.io/platform/packages/i18n](https://uiloorg.github.io/platform/packages/i18n)
 

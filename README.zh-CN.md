@@ -5,7 +5,6 @@
 服务端多语言：语言包格式化、`uilo-i18n` 生成与校验。前端运行时使用 `@uilo/kit-i18n`。
 
 - 分类：平台能力
-- 起始版本：0.1.5
 - 仓库：[UiloOrg/i18n](https://github.com/UiloOrg/i18n)
 - 文档：[uiloorg.github.io/platform/zh-CN/packages/i18n](https://uiloorg.github.io/platform/zh-CN/packages/i18n)
 

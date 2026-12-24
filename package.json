@@ -1,6 +1,6 @@
 {
   "name": "@uilo/i18n",
-  "version": "0.1.5",
+  "version": "1.0.0",
   "description": "Uilo 服务端多语言：格式化、语言包校验与 uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
@@ -51,9 +51,9 @@
     "typescript": "^5.7.2",
     "vitest": "^2.1.8",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.20",
-    "@uilo/cli-agents-md": "^0.4.3",
-    "@uilo/cli-ci": "^0.1.0"
+    "@uilo/config": "^1.0.0",
+    "@uilo/cli-agents-md": "^1.0.0",
+    "@uilo/cli-ci": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
@@ -68,6 +68,7 @@
     "url": "https://github.com/UiloOrg/i18n.git"
   },
   "publishConfig": {
-    "access": "restricted"
-  }
+    "access": "public"
+  },
+  "license": "MIT"
 }
