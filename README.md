@@ -14,37 +14,6 @@ Server-side i18n: message formatting, `uilo-i18n` generation and validation. Fro
 pnpm add @uilo/i18n
 ```
 
-## Commands
-
-### `uilo-i18n`
-
-Uilo locale message generator and checker
-
-**Usage**：`uilo-i18n [options]`
-
-| Options         | Type   | Default | Description                       |
-| --------------- | ------ | ------- | --------------------------------- |
-| `-s, --source`  | string | —       | Source locale file (zh-CN.json)   |
-| `-d, --locales` | string | —       | Directory containing locale files |
-| `-o, --out`     | string | —       | Output TypeScript file            |
-| `-l, --lang`    | string | —       | Output language                   |
-
-### `generate`
-
-Generate TypeScript message types
-
-**Usage**：`uilo-i18n generate`
-
-**Aliases**：`g`
-
-### `check`
-
-Check locale files for missing keys and parameter mismatches
-
-**Usage**：`uilo-i18n check`
-
-**Aliases**：`c`
-
 ## Server usage
 
 ```ts
@@ -65,6 +34,37 @@ uilo-i18n check --source locales/zh-CN.json --locales locales
 - `check` fails CI on missing or extra keys and parameter/type mismatches.
 - Frontend apps use `@uilo/kit-i18n` and must not import this package.
 
+## Commands
+
+### `uilo-i18n`
+
+Uilo locale message generator and checker
+
+**Usage**: `uilo-i18n [options]`
+
+| Options         | Type   | Default | Description                       |
+| --------------- | ------ | ------- | --------------------------------- |
+| `-s, --source`  | string | —       | Source locale file (zh-CN.json)   |
+| `-d, --locales` | string | —       | Directory containing locale files |
+| `-o, --out`     | string | —       | Output TypeScript file            |
+| `-l, --lang`    | string | —       | Output language                   |
+
+### `generate`
+
+Generate TypeScript message types
+
+**Usage**: `uilo-i18n generate`
+
+**Aliases**: `g`
+
+### `check`
+
+Check locale files for missing keys and parameter mismatches
+
+**Usage**: `uilo-i18n check`
+
+**Aliases**: `c`
+
 ## API
 
 ### Functions
@@ -79,7 +79,7 @@ hasIcuParams(template: string): boolean
 | ---------- | -------- | ------- | ----------- |
 | `template` | `string` | —       | —           |
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `getByPath`
 
@@ -92,7 +92,7 @@ getByPath(tree: MessageTree | undefined, path: readonly string[]): unknown
 | `tree`    | `MessageTree \| undefined` | —       | —           |
 | `path`    | `readonly string[]`        | —       | —           |
 
-**Returns**：`unknown`
+**Returns**: `unknown`
 
 #### `formatTemplate`
 
@@ -106,7 +106,7 @@ formatTemplate(template: string, params?: MessageParams, locale?: string): strin
 | `params?`  | `MessageParams` | `{}`      | —           |
 | `locale?`  | `string`        | `'zh-CN'` | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `createI18nCore`
 
@@ -118,7 +118,7 @@ createI18nCore<M extends object = Record<string, unknown>>(options: I18nOptions<
 | --------- | ---------------- | ------- | ----------- |
 | `options` | `I18nOptions<M>` | —       | —           |
 
-**Returns**：`I18nCore<M>`
+**Returns**: `I18nCore<M>`
 
 #### `createServerI18n`
 
@@ -130,7 +130,7 @@ createServerI18n<M extends object = Record<string, unknown>>(options: I18nOption
 | --------- | ---------------- | ------- | ----------- |
 | `options` | `I18nOptions<M>` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 ### Type definitions
 

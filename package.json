@@ -1,7 +1,7 @@
 {
   "name": "@uilo/i18n",
   "version": "1.0.0",
-  "description": "Uilo 服务端多语言：格式化、语言包校验与 uilo-i18n CLI",
+  "description": "Uilo server-side i18n: formatting, locale catalog validation and the uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
