@@ -1,6 +1,6 @@
 {
   "name": "@uilo/i18n",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Uilo server-side i18n: formatting, locale catalog validation and the uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
