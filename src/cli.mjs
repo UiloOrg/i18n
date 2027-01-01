@@ -1,38 +1,58 @@
 #!/usr/bin/env node
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 import { parse, TYPE } from '@formatjs/icu-messageformat-parser';
 import { Command } from 'commander';
+
+import { checkDir, findLocaleDirs, SOURCE_LOCALE } from './keys.mjs';
 
 const MESSAGES = {
   'en-US': {
     description: 'Uilo locale message generator and checker',
     generateDesc: 'Generate TypeScript message types',
     checkDesc: 'Check locale files for missing keys and parameter mismatches',
+    checkKeysDesc: 'Check locale keys across src/locales directories',
     source: 'Source locale file (zh-CN.json)',
     locales: 'Directory containing locale files',
     out: 'Output TypeScript file',
     lang: 'Output language',
+    root: 'Root directory to scan (default: current directory)',
     generated: 'Generated {path}',
     checkPassed: 'Locale check passed',
     checkFailed: 'Locale check failed: {count} issues',
+    checkKeysRoot: 'Root: {root}',
+    checkKeysSkipped: 'No src/locales found, skipped (source locale {source})',
+    checkKeysDirPassed: '{dir}: passed ({locales})',
+    checkKeysDirFailed: '{dir}: failed ({locales})',
+    checkKeysSummary: 'Directories: {dirs}, locale files: {files}',
+    checkKeysPassed: 'Key check passed',
+    checkKeysFailed: 'Key check failed: {count} directories with issues',
     usage:
-      'Usage: uilo-i18n <generate|check> --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--lang <locale>]',
+      'Usage: uilo-i18n <generate|check|check-keys> [root] --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--root <dir>] [--lang <locale>]',
   },
   'zh-CN': {
     description: 'Uilo 语言包文案生成与校验',
     generateDesc: '生成 TypeScript 文案类型',
     checkDesc: '校验语言包缺失 key 与参数不一致',
+    checkKeysDesc: '校验 src/locales 目录下的语言包 key',
     source: '源语言文件（zh-CN.json）',
     locales: '语言包目录',
     out: '输出的 TypeScript 文件',
     lang: '输出语言',
+    root: '待扫描的根目录（默认当前目录）',
     generated: '生成 {path}',
     checkPassed: '语言包校验：通过',
     checkFailed: '语言包校验失败：{count} 项',
+    checkKeysRoot: '根目录：{root}',
+    checkKeysSkipped: '未发现 src/locales，跳过（源语言 {source}）',
+    checkKeysDirPassed: '{dir}：通过（{locales}）',
+    checkKeysDirFailed: '{dir}：失败（{locales}）',
+    checkKeysSummary: '目录：{dirs}，locale 文件：{files}',
+    checkKeysPassed: 'key 检查：通过',
+    checkKeysFailed: 'key 检查失败：{count} 个目录存在问题',
     usage:
-      '用法：uilo-i18n <generate|check> --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--lang <locale>]',
+      '用法：uilo-i18n <generate|check|check-keys> [root] --source <zh-CN.json> [--locales <dir>] [--out <messages.d.ts>] [--root <dir>] [--lang <locale>]',
   },
 };
 
@@ -188,7 +208,8 @@ program
   .option('-s, --source <file>', t('source'))
   .option('-d, --locales <dir>', t('locales'))
   .option('-o, --out <file>', t('out'))
-  .option('-l, --lang <locale>', t('lang'));
+  .option('-l, --lang <locale>', t('lang'))
+  .option('-r, --root <dir>', t('root'));
 
 const withGlobals = (options) => ({ ...program.opts(), ...options });
 
@@ -206,6 +227,38 @@ const runCommand = async (command, options) => {
   failIfProblems(report, t);
 };
 
+const runCheckKeys = async (rootArg, options) => {
+  const root = resolve(options.root || rootArg || process.cwd());
+  console.info(t('checkKeysRoot', { root }));
+  const dirs = await findLocaleDirs(root);
+  if (dirs.length === 0) {
+    console.info(t('checkKeysSkipped', { source: SOURCE_LOCALE }));
+    return;
+  }
+  const results = [];
+  for (const dir of dirs) results.push(await checkDir(dir));
+  const failures = results.filter((item) => item.errors.length > 0);
+  let localeCount = 0;
+  for (const result of results) {
+    localeCount += result.locales.length;
+    const passed = result.errors.length === 0;
+    console.info(
+      t(passed ? 'checkKeysDirPassed' : 'checkKeysDirFailed', {
+        dir: result.dir,
+        locales: result.locales.join(', '),
+      }),
+    );
+    for (const error of result.errors) console.error(`  - ${error}`);
+  }
+  console.info(t('checkKeysSummary', { dirs: dirs.length, files: localeCount }));
+  if (failures.length === 0) {
+    console.info(t('checkKeysPassed'));
+    return;
+  }
+  console.error(t('checkKeysFailed', { count: failures.length }));
+  process.exit(1);
+};
+
 program
   .command('generate')
   .alias('g')
@@ -220,6 +273,15 @@ program
   .description(t('checkDesc'))
   .action(async (options) => {
     await runCommand('check', withGlobals(options));
+  });
+
+program
+  .command('check-keys')
+  .alias('keys')
+  .argument('[root]', t('root'))
+  .description(t('checkKeysDesc'))
+  .action(async (rootArg, options) => {
+    await runCheckKeys(rootArg, withGlobals(options));
   });
 
 program.action(() => {

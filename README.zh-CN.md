@@ -28,10 +28,12 @@ i18n.format('errors.auth.invalidCredentials');
 ```bash
 uilo-i18n generate --source locales/zh-CN.json --locales locales --out src/generated/messages.d.ts
 uilo-i18n check --source locales/zh-CN.json --locales locales
+uilo-i18n check-keys [root]
 ```
 
 - `zh-CN.json` 是唯一源；其他语言按同一套 key 映射。
 - `check` 校验缺 key、多余 key、参数名与类型，CI 失败阻断。
+- `check-keys` 递归扫描 root 下所有 `src/locales` 目录，校验缺失 key、多余 key 与空值；未发现目录时跳过。
 - 前端应用改用 `@uilo/kit-i18n`，不要引入本包。
 
 ## 命令
@@ -42,12 +44,13 @@ Uilo 语言包文案生成与校验
 
 **用法**：`uilo-i18n [options]`
 
-| 选项            | 类型   | 默认值 | 说明                     |
-| --------------- | ------ | ------ | ------------------------ |
-| `-s, --source`  | string | —      | 源语言文件（zh-CN.json） |
-| `-d, --locales` | string | —      | 语言包目录               |
-| `-o, --out`     | string | —      | 输出的 TypeScript 文件   |
-| `-l, --lang`    | string | —      | 输出语言                 |
+| 选项            | 类型   | 默认值 | 说明                           |
+| --------------- | ------ | ------ | ------------------------------ |
+| `-s, --source`  | string | —      | 源语言文件（zh-CN.json）       |
+| `-d, --locales` | string | —      | 语言包目录                     |
+| `-o, --out`     | string | —      | 输出的 TypeScript 文件         |
+| `-l, --lang`    | string | —      | 输出语言                       |
+| `-r, --root`    | string | —      | 待扫描的根目录（默认当前目录） |
 
 ### `generate`
 
@@ -64,6 +67,18 @@ Uilo 语言包文案生成与校验
 **用法**：`uilo-i18n check`
 
 **简称**：`c`
+
+### `check-keys`
+
+校验 src/locales 目录下的语言包 key
+
+**用法**：`uilo-i18n check-keys [root]`
+
+**简称**：`keys`
+
+| 参数   | 必填 | 说明                           |
+| ------ | ---- | ------------------------------ |
+| `root` | 可选 | 待扫描的根目录（默认当前目录） |
 
 ## API
 
