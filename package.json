@@ -1,6 +1,6 @@
 {
   "name": "@uilo/i18n",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Uilo server-side i18n: formatting, locale catalog validation and the uilo-i18n CLI",
   "type": "module",
   "main": "./dist/index.js",
@@ -20,7 +20,9 @@
   },
   "files": [
     "dist",
-    "src/cli.mjs"
+    "src/cli.mjs",
+    "src/keys.mjs",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsup src/index.ts src/server.ts --format esm --dts --clean",
@@ -35,7 +37,7 @@
     "ci": "uilo-ci",
     "test:rules": "uilo-agents-md check",
     "prepack": "pnpm run build",
-    "prepublishOnly": "pnpm test"
+    "prepublishOnly": "uilo-release prepublish-guard"
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^2.11.0",
@@ -53,7 +55,8 @@
     "vitest": "^2.1.8",
     "@uilo/config": "^1.0.0",
     "@uilo/cli-agents-md": "^1.0.0",
-    "@uilo/cli-ci": "^1.0.0"
+    "@uilo/cli-ci": "^1.0.0",
+    "@uilo/cli-publish": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && pnpm exec uilo-agents-md check --only bootstrap",

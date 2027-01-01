@@ -14,8 +14,10 @@ i18n.format('errors.auth.invalidCredentials');
 ```bash
 uilo-i18n generate --source locales/zh-CN.json --locales locales --out src/generated/messages.d.ts
 uilo-i18n check --source locales/zh-CN.json --locales locales
+uilo-i18n check-keys [root]
 ```
 
 - `zh-CN.json` 是唯一源；其他语言按同一套 key 映射。
 - `check` 校验缺 key、多余 key、参数名与类型，CI 失败阻断。
+- `check-keys` 递归扫描 root 下所有 `src/locales` 目录，校验缺失 key、多余 key 与空值；未发现目录时跳过。
 - 前端应用改用 `@uilo/kit-i18n`，不要引入本包。

@@ -28,10 +28,12 @@ i18n.format('errors.auth.invalidCredentials');
 ```bash
 uilo-i18n generate --source locales/zh-CN.json --locales locales --out src/generated/messages.d.ts
 uilo-i18n check --source locales/zh-CN.json --locales locales
+uilo-i18n check-keys [root]
 ```
 
 - `zh-CN.json` is the single source; other locales map the same keys.
 - `check` fails CI on missing or extra keys and parameter/type mismatches.
+- `check-keys` recursively scans every `src/locales` directory under root for missing/extra keys and empty values; it skips when no directory is found.
 - Frontend apps use `@uilo/kit-i18n` and must not import this package.
 
 ## Commands
@@ -42,12 +44,13 @@ Uilo locale message generator and checker
 
 **Usage**: `uilo-i18n [options]`
 
-| Options         | Type   | Default | Description                       |
-| --------------- | ------ | ------- | --------------------------------- |
-| `-s, --source`  | string | —       | Source locale file (zh-CN.json)   |
-| `-d, --locales` | string | —       | Directory containing locale files |
-| `-o, --out`     | string | —       | Output TypeScript file            |
-| `-l, --lang`    | string | —       | Output language                   |
+| Options         | Type   | Default | Description                                         |
+| --------------- | ------ | ------- | --------------------------------------------------- |
+| `-s, --source`  | string | —       | Source locale file (zh-CN.json)                     |
+| `-d, --locales` | string | —       | Directory containing locale files                   |
+| `-o, --out`     | string | —       | Output TypeScript file                              |
+| `-l, --lang`    | string | —       | Output language                                     |
+| `-r, --root`    | string | —       | Root directory to scan (default: current directory) |
 
 ### `generate`
 
@@ -64,6 +67,18 @@ Check locale files for missing keys and parameter mismatches
 **Usage**: `uilo-i18n check`
 
 **Aliases**: `c`
+
+### `check-keys`
+
+Check locale keys across src/locales directories
+
+**Usage**: `uilo-i18n check-keys [root]`
+
+**Aliases**: `keys`
+
+| Arguments | Required | Description                                         |
+| --------- | -------- | --------------------------------------------------- |
+| `root`    | Optional | Root directory to scan (default: current directory) |
 
 ## API
 
